@@ -1,5 +1,10 @@
 # Changelog tnscli
 
+## [v3.10.2 - 2026-12-13]
+### Changed
+- update dependencies
+- use Go1.27
+
 ## [v3.10.1 - 2026-10-04]
 ### New
 - load SSL settings from `sqlnet.ora` matched to the active `tnsnames.ora`
