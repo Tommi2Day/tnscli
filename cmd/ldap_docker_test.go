@@ -16,8 +16,7 @@ import (
 	dockercontainer "github.com/moby/moby/api/types/container"
 )
 
-const Ldaprepo = "docker.io/cleanstart/openldap"
-const LdaprepoTag = "latest"
+const LdapImageName = "tnscli-ldap"
 const LdapcontainerTimeout = 120
 
 var TnsLdapcontainerName string
@@ -39,11 +38,14 @@ func prepareTnsLdapContainer() (container dockertest.ClosableResource, err error
 		return
 	}
 	vendorImagePrefix := os.Getenv("VENDOR_IMAGE_PREFIX")
-	repoString := vendorImagePrefix + Ldaprepo
 
-	fmt.Printf("Try to start docker container for %s:%s\n", repoString, LdaprepoTag)
-	container, err = pool.Run(context.Background(), repoString,
-		dockertest.WithTag(LdaprepoTag),
+	fmt.Printf("Try to build and start docker container %s\n", LdapImageName)
+	container, err = pool.BuildAndRun(context.Background(), LdapImageName,
+		&dockertest.BuildOptions{
+			BuildArgs:  map[string]*string{"VENDOR_IMAGE_PREFIX": &vendorImagePrefix},
+			ContextDir: test.TestDir + "/docker/oracle-ldap",
+			Dockerfile: "Dockerfile",
+		},
 		dockertest.WithMounts([]string{
 			test.TestDir + "/docker/oracle-ldap/certs:/certs:ro",
 			// test.TestDir + "/docker/oracle-ldap/schema:/schema:ro",

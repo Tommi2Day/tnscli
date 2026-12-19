@@ -12,7 +12,12 @@ services:
       - "./oracle-db:/container-entrypoint-initdb.d"
 
   ldap:
-    image: "${VENDOR_IMAGE_PREFIX}docker.io/cleanstart/openldap:latest"
+    image: "tnscli-ldap:latest"
+    build:
+      context: oracle-ldap
+      dockerfile: Dockerfile
+      args:
+        VENDOR_IMAGE_PREFIX: ${VENDOR_IMAGE_PREFIX}
     restart: "no"
     hostname: "ldap.oracle.local"
     ports:
