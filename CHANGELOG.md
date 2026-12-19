@@ -1,5 +1,13 @@
 # Changelog tnscli
 
+## [v3.10.3 - 2026-12-19]
+### Changed
+- CI: replace Codecov with octocov; the coverage badge is generated in the repository
+- CI: update GitHub Actions to their latest major versions and pin golangci-lint to v2.16.0
+- add Dependabot configuration for GitHub Actions and Go dependencies
+### Fixed
+- tests: `cleanstart/openldap:latest` no longer ships the `ldap` user; build a test image that adds it, used by the Go tests, docker-compose and `run_local.sh`
+
 ## [v3.10.2 - 2026-12-13]
 ### Changed
 - update dependencies

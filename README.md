@@ -3,7 +3,7 @@
 Small Oracle TNS Service and Connect Test Tool
 
 ![CI](https://github.com/tommi2day/tnscli/actions/workflows/main.yml/badge.svg)
-[![codecov](https://codecov.io/gh/Tommi2Day/tnscli/branch/main/graph/badge.svg?token=C1IP9AMBUM)](https://codecov.io/gh/Tommi2Day/tnscli)
+[![coverage](docs/coverage.svg)](https://github.com/Tommi2Day/tnscli/actions/workflows/main.yml)
 ![GitHub release (latest SemVer)](https://img.shields.io/github/v/release/tommi2day/tnscli)
 
 
