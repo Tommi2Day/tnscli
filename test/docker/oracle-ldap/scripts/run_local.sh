@@ -7,6 +7,9 @@ DIR=$(dirname $0)
 cd ..
 WD=$(realpath .)
 
+# latest openldap plus the ldap user, see ../Dockerfile
+docker build --pull --build-arg VENDOR_IMAGE_PREFIX="$VENDOR_IMAGE_PREFIX" -t tnscli-ldap:latest . || exit 1
+
 docker run -d \
   --name $CONTAINER \
   --hostname ldap \
@@ -14,7 +17,7 @@ docker run -d \
   -v $WD/ldif:/ldif \
   -v $WD/etc/slapd.conf:/etc/openldap/slapd.conf \
   -p 1389:389 -p 1636:636 \
-  cleanstart/openldap:2.6.10
+  tnscli-ldap:latest
 scripts/modify_config.sh
 scripts/modify_entries.sh
 scripts/show_entries.sh
