@@ -1,0 +1,17 @@
+# coverage report of the CI run, see https://github.com/k1LoW/octocov
+coverage:
+  paths:
+    - coverage.txt
+    - coverage-tcps.txt
+  exclude:
+    - main.go
+    - test/**
+  acceptable: 30%
+  badge:
+    path: docs/coverage.svg
+# commit the updated badge
+push:
+  if: is_default_branch
+  message: "ci: update coverage badge [skip ci]"
+summary:
+  if: true
